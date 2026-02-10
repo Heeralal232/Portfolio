@@ -1,0 +1,211 @@
+/* -----------------------------
+   Google Fonts
+------------------------------*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* -----------------------------
+   Global Defaults
+------------------------------*/
+html,
+body {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+
+  font-family: var(--font-primary);
+
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+/* Headings Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+/* -----------------------------
+   Theme Variables (Dark Default)
+------------------------------*/
+:root {
+  /* Fonts */
+  --font-primary: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Space Grotesk', 'Inter', sans-serif;
+
+  /* Backgrounds */
+  --bg-primary: #0b0f19;
+  --bg-secondary: #0f172a;
+  --bg-tertiary: #111827;
+
+  /* Text */
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+
+  /* Accent / Brand */
+  --accent: #22d3ee;
+  --accent-secondary: #6366f1;
+
+  /* Image Glow (Dark Theme) */
+  --glow-primary: #22d3ee;   /* cyan */
+  --glow-secondary: #6366f1;/* indigo */
+
+  /* Borders & Effects */
+  --border-color: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.04);
+}
+
+/* -----------------------------
+   Light Theme (Premium Look)
+------------------------------*/
+[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f1f5f9;
+  --bg-tertiary: #e2e8f0;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+
+  --accent: #0ea5e9;
+  --accent-secondary: #6366f1;
+
+  /* Image Glow (Light Theme) */
+  --glow-primary: #0ea5e9;   /* sky blue */
+  --glow-secondary: #8b5cf6;/* violet */
+
+  --border-color: rgba(0, 0, 0, 0.08);
+  --glass-bg: rgba(0, 0, 0, 0.03);
+}
+
+/* -----------------------------
+   Reusable Utilities
+------------------------------*/
+.section-bg {
+  background-color: var(--bg-secondary);
+}
+
+.card-bg {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+}
+
+.text-muted {
+  color: var(--text-secondary);
+}
+
+/* -----------------------------
+   Image Glow Utilities (NEW)
+------------------------------*/
+.glow-ring {
+  background: conic-gradient(
+    from 0deg,
+    var(--glow-primary),
+    var(--glow-secondary),
+    var(--glow-primary)
+  );
+  filter: blur(28px);
+  opacity: 0.85;
+  transition: background 0.4s ease, opacity 0.4s ease;
+}
+
+.glow-inner {
+  box-shadow:
+    0 0 40px color-mix(in srgb, var(--glow-primary) 35%, transparent),
+    0 0 80px color-mix(in srgb, var(--glow-secondary) 25%, transparent);
+  transition: box-shadow 0.4s ease;
+}
+
+/* -----------------------------
+   Contact Input (Improved)
+------------------------------*/
+.contact-input {
+  @apply w-full px-5 py-4 rounded-xl
+    text-[color:var(--text-primary)]
+    placeholder-gray-400
+    focus:outline-none
+    transition-all duration-300;
+
+  font-family: var(--font-primary);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.contact-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+/* -----------------------------
+   Semantic Color Utilities
+------------------------------*/
+
+/* text colors */
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.text-accent-secondary {
+  color: var(--accent-secondary);
+}
+
+/* background colors */
+.bg-primary {
+  background-color: var(--bg-primary);
+}
+
+.bg-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.bg-tertiary {
+  background-color: var(--bg-tertiary);
+}
+
+.bg-accent {
+  background-color: var(--accent);
+}
+
+.bg-accent-soft {
+  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.bg-accent-secondary-soft {
+  background-color: color-mix(in srgb, var(--accent-secondary) 12%, transparent);
+}
+
+/* borders */
+.border-theme {
+  border: 1px solid var(--border-color);
+}
+
+/* glass card */
+.glass-card {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+}
+
+/* glow shadows */
+.glow-accent {
+  box-shadow: 0 0 40px color-mix(in srgb, var(--glow-primary) 35%, transparent);
+}
+
+.glow-accent-secondary {
+  box-shadow: 0 0 40px color-mix(in srgb, var(--glow-secondary) 35%, transparent);
+}
